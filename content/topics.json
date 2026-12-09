@@ -13,14 +13,15 @@
         "en": "Protecting AI models and data, and verifying the AI we deploy"
       },
       "desc": {
-        "ko": "엣지 로봇 AI의 추론을 하드웨어로 격리된 공간에서 기밀로 수행하고, 모델에 담긴 제조 노하우를 비가역 학습과 워터마킹으로 보호합니다. AI의 구성을 기록한 AI-BOM으로 납품되는 AI의 취약점과 정합성을 검증하는 기술도 개발합니다.",
-        "en": "We run edge robot AI inference confidentially in hardware-isolated space and protect the know-how inside models with irreversible learning and watermarking. We also verify supplied AI against its AI-BOM, a record of what it is built from, checking for vulnerabilities and mismatches."
+        "ko": "엣지 로봇 AI의 추론을 하드웨어로 격리된 공간에서 기밀로 수행하고, 모델에 담긴 제조 노하우를 비가역 학습과 워터마킹으로 보호합니다. AI의 구성을 기록한 AI-BOM으로 납품되는 AI의 취약점과 정합성을 검증하는 기술도 개발합니다. 산업 현장에 AI를 적용할 때 모델, 데이터, 에이전트를 거쳐 산업 지식이 새어 나가는 경로를 찾고 막는 기술도 연구합니다.",
+        "en": "We run edge robot AI inference confidentially in hardware-isolated space and protect the know-how inside models with irreversible learning and watermarking. We also verify supplied AI against its AI-BOM, a record of what it is built from, checking for vulnerabilities and mismatches. We also study how industrial knowledge can leak through models, data and agents when AI is put to work in industry, and how to stop it."
       },
       "featured": "aegis-rm",
       "projects": [
         "aegis-rm",
         "ai-bom-powertrain-reliability",
-        "on-device-ai-chip-software"
+        "on-device-ai-chip-software",
+        "ai-security-research"
       ]
     },
     {

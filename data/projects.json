@@ -481,5 +481,28 @@
    "en": "Jongseol Lee"
   },
   "new_2026": true
+ },
+ {
+  "slug": "ai-security-research",
+  "title": {
+   "ko": "자기 진화형 인공지능 보안 대응 기술 개발",
+   "en": "AI Security Research"
+  },
+  "agency": {
+   "ko": "한국전자기술연구원",
+   "en": "Korea Electronics Technology Institute"
+  },
+  "agency_short": {
+   "ko": "KETI",
+   "en": "KETI"
+  },
+  "role": "lead",
+  "start": "2026-08",
+  "end": "2031-06",
+  "pi": {
+   "ko": "금승우",
+   "en": "Seungwoo Kum"
+  },
+  "new_2026": true
  }
 ]
