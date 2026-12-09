@@ -75,7 +75,7 @@ python3 -m http.server 8770 --directory docs
 |---|---|
 | 소개문, 협력 안내, 연락처, 주소, 표제 | `content/site.json` |
 | 찾아오시는 길 지도(카카오맵 약도) | `content/site.json` 의 `visit.kakao_map`(퍼가기 코드의 `timestamp`, `key`). 빌드가 모양을 검사한다 - 이 값은 스크립트 안에 그대로 들어간다 |
-| 소식 한 편, 인사이트 글 | `content/news/<slug>.ko.md` **+ `.en.md`** (`source` 가 센터장 블로그면 인사이트 쪽으로 간다) |
+| 소식 한 편, 인사이트 글 | `content/news/<slug>.ko.md` **+ `.en.md`** (`source` 가 센터장 블로그이거나 머리말에 `author: <구성원 slug>` 가 있으면 인사이트 쪽으로 간다) |
 | 과제 소개, 약칭, 추진 체계 | `content/projects/<slug>.ko.md` **+ `.en.md`** - 약칭 `short:`, 기관은 머리말 `consortium_lead`, `consortium_joint`, `consortium_demand`(쉼표로, 괄호 안 쉼표는 안 끊는다), `consortium_note`. 이 넷 밖의 `consortium_` 키는 빌드가 막는다 |
 | 홈의 연구 주제 4개 (이름, 한 줄, 과제 배정, 대표 과제) | `content/topics.json` - ⭐ 편집 판단이다. 정본에 없는 값이라 사람이 정한다 |
 | 과제, 구성원 값 | ⛔ 손대지 않는다 → `tools/pull_from_sot.py` |
@@ -98,7 +98,7 @@ python3 -m http.server 8770 --directory docs
 | `docs/` 가 원본과 불일치 | 값만 고치고 다시 굽지 않으면 **옛 내용이 서빙된다** |
 | `site.json` 의 화면 문구에 박힌 수치 ("12명", "1건", "Twelve researchers") - 빼는 것은 `FIXED_NUM_SKIP`(주소, 전화, 지도 주소, 연락처)뿐이다 | 인원이 바뀌고 과제가 끝나도 문장은 남는다 - "연구진 12명"이 13명 뒤에도, "수탁 1건을 수행"이 종료 뒤에도 남을 뻔했다. 수치는 세어서 자리표(`{researchers}`)로 넣는다 |
 | 센터명의 띄어 쓴 변형 (`인공지능데이터 보안연구센터`) | 붙여 쓴 형태만 찾던 검사를 통과해 소식 그림의 alt 로 공개됐다 |
-| 소식 `date` 형식(YYYY-MM-DD), `category` 누락, 허용 밖 값, `deadline` 오프셋 누락, 두 언어 머리말(date, source 유무, 인사이트 여부, category, deadline, projects) 불일치 | 언어마다 값이 다르면 한쪽 언어에서만 채용 카드가 빠지고, 오프셋이 없으면 보는 사람 시간대로 마감이 해석된다. 날짜는 문자열로 비교하므로 `2026-10-9` 는 다음 달 1일까지, `2026/10/09` 는 해가 바뀔 때까지 에러 없이 미뤄진다 |
+| 소식 `date` 형식(YYYY-MM-DD), `category` 누락, 허용 밖 값, `deadline` 오프셋 누락, 두 언어 머리말(date, source 유무, 인사이트 여부, category, deadline, projects, author) 불일치 | 언어마다 값이 다르면 한쪽 언어에서만 채용 카드가 빠지고, 오프셋이 없으면 보는 사람 시간대로 마감이 해석된다. 날짜는 문자열로 비교하므로 `2026-10-9` 는 다음 달 1일까지, `2026/10/09` 는 해가 바뀔 때까지 에러 없이 미뤄진다 |
 | ⭐ 예약 소식(공개일 전)도 그림, 관련 과제를 **지금** 검사 | 공개일 예약 빌드에서 처음 터지면 `--strict` 가 그날부터 배포를 멈춘다 |
 | 본문 표(`\|` 표)의 구분 줄 누락, 머리와 칸 수가 다른 줄 | 칸이 밀린 표는 에러 없이 틀린 수치를 다른 항목 아래에 보여 준다 |
 | class/id 토큰에 `ad`, `banner`, `popup`, `modal`, `promo…` 등 | 광고 차단 목록이 셸 요소(채용 카드)를 방문자 화면에서 조용히 지운다 |

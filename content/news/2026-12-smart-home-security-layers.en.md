@@ -1,7 +1,7 @@
 ---
 title: Smart home - what does security mean when many services coexist?
 date: 2026-12-04
-category: center
+author: seungwoo-kum
 summary: Today's home is less a single smart home platform than a mix of services from appliance makers, carriers, builders and the residents themselves. Some thoughts on security in such an environment at three levels - the device, the gateway and the AI.
 ---
 

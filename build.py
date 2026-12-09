@@ -96,7 +96,7 @@ T = {
         "read_source": "전체 글 읽기 ↗", "source_note": "그림, 비교표, 참고 문헌을 포함한 원문",
         "excerpt_pre": "이 글은 {who}의 개인 블로그에 올린 문서를 발췌한 것입니다. 원문은 ",
         "excerpt_post": "에서 보실 수 있습니다.",
-        "read_excerpt": "발췌 읽기", "latest": "최신 글", "date_k": "날짜", "author": "저자", "origin": "원문",
+        "read_excerpt": "발췌 읽기", "read_post": "글 읽기", "latest": "최신 글", "date_k": "날짜", "author": "저자", "origin": "원문",
         "pinned": "진행 중", "deadline_k": "접수 마감", "closed": "마감", "related": "관련 과제",
         "all_news_k": "전체 소식", "count_news": "{n}건", "day": "{d}일",
         "cat_project": "과제", "cat_hiring": "채용", "cat_people": "구성원", "cat_center": "센터",
@@ -160,7 +160,7 @@ T = {
         "read_source": "Read the full article ↗", "source_note": "The original, with figures, tables and references",
         "excerpt_pre": "This article is excerpted from a post on {who}'s personal blog. The original is available at ",
         "excerpt_post": ".",
-        "read_excerpt": "Read the excerpt", "latest": "Latest", "date_k": "Date", "author": "Author", "origin": "Original",
+        "read_excerpt": "Read the excerpt", "read_post": "Read the article", "latest": "Latest", "date_k": "Date", "author": "Author", "origin": "Original",
         "pinned": "Open", "deadline_k": "Applications close", "closed": "Closed", "related": "Related project", "related_many": "Related projects",
         "all_news_k": "All news", "count_news": "{n} posts", "count_news_one": "{n} post", "day": "{d}",
         "cat_project": "Projects", "cat_hiring": "Hiring", "cat_people": "People", "cat_center": "Center",
@@ -195,12 +195,18 @@ DEADLINE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+09:00$")
 DATE_RX = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # 예약 소식(아직 공개일이 안 된 글)의 projects. 공개 글과 같은 게이트를 **지금** 통과해야 한다.
 HELD_PROJECTS: list[tuple[str, list[str]]] = []
-# 인사이트 = 센터장 블로그 글의 발췌. 발췌 안내와 (개편 뒤) 인사이트 목록이 같은 판정을 쓴다.
+# 인사이트 = (1) 센터장 블로그 글의 발췌(source 가 블로그) 또는 (2) 사이트에 바로 쓴 글(머리말 author).
+# 발췌 안내는 (1)에만 붙고, 저자 표기와 고지문, 인사이트 목록은 둘 다 같은 판정을 쓴다.
 INSIGHT_SOURCE = "https://seungwoo.datasec.work/"
 
 
-def is_insight(n: dict) -> bool:
+def is_excerpt(n: dict) -> bool:
+    """센터장 블로그 글을 줄여 실은 글인가(원문이 따로 있다)."""
     return n.get("source", "").startswith(INSIGHT_SOURCE)
+
+
+def is_insight(n: dict) -> bool:
+    return is_excerpt(n) or bool(n.get("author"))
 
 
 # ════════════════════════════════════════════════════════════════════
@@ -457,12 +463,17 @@ def load_news(publish_on: dt.date) -> dict[str, list[dict]]:
             block(f"뉴스 source 는 https:// 주소여야 한다: {f.name}")
             continue
         # ⭐ 분류와 마감은 예약 글에도 지금 검사한다 — 그날 예약 빌드에서 처음 터지면 배포가 멈춘다.
+        # ⛔ author(구성원 slug)는 원문이 따로 없는 인사이트 글에만 쓴다. source 와 같이 쓰면 저자가
+        #    출처(블로그 주인)인지 author 인지 갈린다.
+        if meta.get("author") and meta.get("source"):
+            block(f"뉴스에 author 와 source 를 함께 쓸 수 없다: {f.name} — 블로그 발췌는 source 만, "
+                  f"사이트에 바로 쓴 인사이트는 author 만")
         cat = meta.get("category", "")
         if cat and cat not in NEWS_CATEGORIES:
             block(f"뉴스 category 가 허용 값이 아니다: {f.name} 「{cat}」 — {' / '.join(NEWS_CATEGORIES)}")
         elif not cat and not is_insight(meta):
             block(f"소식에 category 가 없다: {f.name} — {' / '.join(NEWS_CATEGORIES)} 중 하나 "
-                  f"(블로그 발췌 글만 생략한다)")
+                  f"(인사이트 글만 생략한다 — 블로그 발췌 source 또는 author)")
         deadline = None
         if meta.get("deadline"):
             if not DEADLINE_RX.match(meta["deadline"]):
@@ -479,7 +490,7 @@ def load_news(publish_on: dt.date) -> dict[str, list[dict]]:
         # 인사이트 여부(출처가 센터장 블로그인가)도 두 언어가 같아야 한다 — 한쪽만 인사이트면
         # 언어 전환기가 다른 메뉴의 쪽을 가리킨다.
         twins.setdefault(slug, {})[lg] = (meta["date"], bool(meta.get("source")), is_insight(meta), cat,
-                                          meta.get("deadline", ""), tuple(projs))
+                                          meta.get("deadline", ""), tuple(projs), meta.get("author", ""))
         if meta["date"] > publish_on.isoformat():
             held.add(f"{slug} ({meta['date']})")
             # ⭐ 예약 글도 그림·관련 과제를 지금 검사한다. 공개일 예약 빌드에서 처음 터지면
@@ -493,6 +504,8 @@ def load_news(publish_on: dt.date) -> dict[str, list[dict]]:
             "summary": meta.get("summary", ""),
             # 원문이 따로 있는 글(블로그 등)의 주소. 있으면 상세 쪽 위와 아래에 버튼으로 건다.
             "source": meta.get("source", ""),
+            # 사이트에 바로 쓴 인사이트 글의 저자(구성원 slug). 있으면 원문 없이도 인사이트로 간다.
+            "author": meta.get("author", ""),
             "category": cat, "deadline": deadline, "projects": projs,
             "sample": meta.get("sample", "").lower() in ("true", "yes", "1"),
             "body": markdown(body),
@@ -507,7 +520,7 @@ def load_news(publish_on: dt.date) -> dict[str, list[dict]]:
     #    분류나 마감이 다르면 한쪽 언어에서만 채용 카드가 갈린다. 에러는 나지 않는다.
     for slug, by_lang in sorted(twins.items()):
         if len(set(by_lang.values())) > 1:
-            block(f"소식 `{slug}` 의 두 언어 머리말(date, source 유무, 인사이트 여부, category, deadline, projects)이 다르다: "
+            block(f"소식 `{slug}` 의 두 언어 머리말(date, source 유무, 인사이트 여부, category, deadline, projects, author)이 다르다: "
                   + " / ".join(f"{lg}={v}" for lg, v in sorted(by_lang.items())))
     only_one = {s for s, langs in seen.items() if set(LANGS) - langs}
     for slug in sorted(only_one):
@@ -1541,7 +1554,9 @@ def blog_owner(members: list[dict]) -> dict | None:
 
 def author_of(n: dict, lg: str, members: list[dict], *, lead: bool = False) -> str:
     """인사이트의 저자 「이름 직함」. lead=True 면 영문을 「직함 이름」 순서로(문장 속에 넣을 때)."""
-    d = blog_owner(members)
+    # ⭐ author 가 있으면 그 구성원, 없으면 출처(블로그 주인)로 정한다. 어느 쪽도 「지금 센터장」이 아니다.
+    d = (next((m for m in members if m.get("slug") == n["author"]), None) if n.get("author")
+         else blog_owner(members))
     if not (is_insight(n) and d):
         return ""
     role = d["org_role"][lg] or d["grade"][lg]
@@ -1565,18 +1580,22 @@ def page_insights(lg, site, news, members):
             f'<h2 class="ht ifeat-t"><a href="/{lg}/news/{feat["slug"]}/">{e(feat["title"])}</a></h2>'
             f'<p class="ifeat-s">{e(feat["summary"])}</p>'
             f'<div class="ifeat-btns"><a class="btn btn-primary" href="/{lg}/news/{feat["slug"]}/">'
-            f'{e(t["read_excerpt"])}</a><a class="btn btn-secondary" href="{e(feat["source"])}" rel="noopener">'
-            f'{e(t["read_source"])}</a></div></div>'
+            f'{e(t["read_excerpt"] if feat["source"] else t["read_post"])}</a>'
+            + (f'<a class="btn btn-secondary" href="{e(feat["source"])}" rel="noopener">'
+               f'{e(t["read_source"])}</a>' if feat["source"] else "") + '</div></div>'
             f'<dl class="ifeat-meta"><div><dt>{e(t["date_k"])}</dt><dd class="tnum">{e(feat["date"])}</dd></div>'
             f'<div><dt>{e(t["author"])}</dt><dd>{e(author_of(feat, lg, members))}</dd></div>'
-            f'<div><dt>{e(t["origin"])}</dt><dd>{e(host_of(feat["source"]))}</dd></div></dl>',
+            + (f'<div><dt>{e(t["origin"])}</dt><dd>{e(host_of(feat["source"]))}</dd></div>' if feat["source"] else "")
+            + '</dl>',
             cls="ifeat", tag="article")
     rhtml = "".join(
         f'<article class="iitem"><span class="num">{e(n["date"])}</span>'
         f'<div class="iitem-b"><h2 class="ht iitem-t"><a href="/{lg}/news/{n["slug"]}/">{e(n["title"])}</a></h2>'
-        f'<p>{e(n["summary"])}</p><span class="meta">{e(author_of(n, lg, members))}{t["slash"]}'
-        f'{e(host_of(n["source"]))}</span></div>'
-        f'<a class="btn btn-secondary" href="{e(n["source"])}" rel="noopener">{e(t["read_source"])}</a></article>'
+        f'<p>{e(n["summary"])}</p><span class="meta">{e(author_of(n, lg, members))}'
+        + (f'{t["slash"]}{e(host_of(n["source"]))}' if n["source"] else "") + '</span></div>'
+        + (f'<a class="btn btn-secondary" href="{e(n["source"])}" rel="noopener">{e(t["read_source"])}</a>'
+           if n["source"] else f'<a class="btn btn-secondary" href="/{lg}/news/{n["slug"]}/">{e(t["read_post"])}</a>')
+        + '</article>'
         for n in rest)
     if not items:
         rhtml = f'<p class="empty">{e(t["news_empty"])}</p>'
@@ -1669,7 +1688,7 @@ def page_news_post(lg, site, n, members):
     # ⭐ 개인 블로그 글을 줄여 실은 소식은 본문 맨 위에 발췌 안내를 눈에 띄게 둔다(원문 주소 포함).
     #    출처가 블로그(seungwoo.datasec.work)일 때만 붙는다 — 다른 출처의 글에 센터장 이름이 붙지 않게.
     excerpt = ""
-    if ins:
+    if is_excerpt(n):
         shown = n["source"].removeprefix("https://").rstrip("/")
         excerpt = (f'<p class="excerpt">{e(t["excerpt_pre"].format(who=author_of(n, lg, members, lead=True)))}'
                    f'<a href="{e(n["source"])}" rel="noopener">'
@@ -1996,8 +2015,14 @@ def main() -> int:
         if not all((site.get(k) or {}).get(x, "").strip() for x in LANGS):
             block(f"content/site.json {k}: 두 언어가 모두 있어야 한다")
             site[k] = {x: (site.get(k) or {}).get(x, "") for x in LANGS}   # 막은 이유가 보이게 끝까지 굽는다
-    if any(is_insight(n) for lg in LANGS for n in news[lg]) and not blog_owner(members):
+    if any(is_excerpt(n) for lg in LANGS for n in news[lg]) and not blog_owner(members):
         block(f"인사이트 글의 저자를 못 찾았다 — {INSIGHT_SOURCE} 를 links.homepage 로 둔 구성원이 없다")
+    # ⛔ author 는 실린 구성원의 slug 여야 한다 — 오타면 저자 없는 인사이트가 에러 없이 나간다.
+    slugs = {m.get("slug") for m in members}
+    for lg in LANGS:
+        for n in news[lg]:
+            if n["author"] and n["author"] not in slugs:
+                block(f"인사이트 글의 author 가 구성원 slug 가 아니다: content/news/{n['slug']}.{lg}.md 「{n['author']}」")
 
     # ⭐ 수치는 여기 한 곳에서 센다. 쪽마다 다시 세면 같은 낱말이 다른 값을 낸다.
     stats = {

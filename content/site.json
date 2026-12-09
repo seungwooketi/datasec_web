@@ -63,12 +63,12 @@
     "en": "Insights"
   },
   "insights_lede": {
-    "ko": "센터장이 개인 블로그에 쓴 기술 글의 발췌입니다. 전체 글은 원문에서 읽을 수 있습니다.",
-    "en": "Excerpts of technical articles the Center Director wrote on a personal blog. The full articles are on the original site."
+    "ko": "센터 구성원이 쓴 기술 글입니다. 개인 블로그에 올린 글은 발췌로 싣고, 전체 글은 원문에서 읽을 수 있습니다.",
+    "en": "Technical articles by members of the Center. Posts from a personal blog appear as excerpts, with the full article on the original site."
   },
   "insights_desc": {
-    "ko": "인공지능데이터·보안연구센터 센터장의 기술 글 발췌와 원문 링크",
-    "en": "Excerpts of technical articles by the Director of the AI Data and Security Research Center, with links to the originals."
+    "ko": "인공지능데이터·보안연구센터 구성원의 기술 글과 블로그 글 발췌",
+    "en": "Technical articles and blog excerpts by members of the AI Data and Security Research Center."
   },
   "insights_disclaimer": {
     "ko": "인사이트에 실린 글은 저자 개인의 견해이며, 한국전자기술연구원 또는 센터의 공식 입장을 나타내지 않습니다.",
