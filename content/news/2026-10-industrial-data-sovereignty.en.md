@@ -3,6 +3,7 @@ title: Data Sovereignty - From Data Dams to Data Spaces
 date: 2026-10-20
 source: https://seungwoo.datasec.work/blog/2026/industrial-data-sovereignty/
 summary: How industrial data policy is shifting from pooling data in one place to leaving it with its owners while contracts or models travel, traced through GAIA-X, Catena-X, the IPCEIs and Project Tapestry.
+projects: ai-security-research
 ---
 
 Industrial AI usually succeeds or fails on whether it can use the process, equipment and quality data scattered across factories and supply chains. Korea's 2020 "Data Dam" set out to gather good data in one place and open it up. The current push for data sovereignty runs the other way: data stays with its owner and is used only within a contract, or a shared model and training tools travel to the data and only the parameters come back.

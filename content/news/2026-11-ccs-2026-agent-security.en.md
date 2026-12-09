@@ -3,6 +3,7 @@ title: ACM CCS 2026 - growing interest in AI and agentic AI security
 date: 2026-11-23
 category: center
 summary: At ACM CCS 2026 in The Hague, main-conference papers on the security of AI agents went from one last year to thirteen. A side-by-side count of the 2025 and 2026 papers.
+projects: ai-security-research
 ---
 
 ![Large wooden letters spelling CCS 2026, studded with glowing bulbs, in the World Forum lobby in The Hague](/assets/news/2026-11-ccs-2026-agent-security/ccs2026-hero.jpg "The World Forum in The Hague, venue of ACM CCS 2026")

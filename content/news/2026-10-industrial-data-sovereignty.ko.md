@@ -3,6 +3,7 @@ title: 데이터 주권 - 데이터 댐에서 데이터 스페이스로
 date: 2026-10-20
 source: https://seungwoo.datasec.work/blog/ko/industrial-data-sovereignty/
 summary: 데이터를 한곳에 모으던 방식에서 데이터는 소유자에게 두고 계약이나 모델이 오가는 방식으로 옮겨 가는 흐름을 GAIA-X, Catena-X, IPCEI, Project Tapestry를 중심으로 정리해 보았습니다.
+projects: ai-security-research
 ---
 
 요즘 산업 AI 이야기가 많은데요, 결국 성패는 공장과 공급망에 흩어진 공정, 설비, 품질 데이터를 쓸 수 있느냐에 달린 경우가 많습니다. 2020년 한국판 뉴딜의 데이터 댐은 양질의 데이터를 한곳에 모아 개방하는 구상이었지만, 최근 데이터 주권의 흐름은 반대 방향으로 가고 있는 것 같아요. 데이터는 소유자에게 두고 계약된 범위에서만 쓰거나, 공통 모델과 학습 도구를 데이터 쪽으로 보내 학습시킨 뒤 파라미터만 돌려받는 식이죠.

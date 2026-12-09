@@ -3,6 +3,7 @@ title: ACM CCS 2026 - 인공지능/에이전틱 AI 보안의 관심 증대
 date: 2026-11-23
 category: center
 summary: 지난주 헤이그에서 열린 ACM CCS 2026에서는 AI 에이전트 보안을 다룬 논문이 지난해 1편에서 13편으로 늘었습니다. 2025년과 2026년 본학회 논문을 같은 기준으로 비교해 보았습니다.
+projects: ai-security-research
 ---
 
 ![헤이그 월드 포럼 로비에 놓인, 전구가 박힌 큰 나무 글자 CCS 2026 조형물](/assets/news/2026-11-ccs-2026-agent-security/ccs2026-hero.jpg "ACM CCS 2026이 열린 헤이그 월드 포럼")

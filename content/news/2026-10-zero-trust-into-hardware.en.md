@@ -3,6 +3,7 @@ title: Zero Trust - From the System Down into the Hardware
 date: 2026-10-16
 source: https://seungwoo.datasec.work/blog/2026/zero-trust-into-hardware/
 summary: Zero trust stops at the boundary of the device. Using a pick-and-place robot as the example, this looks at what changes in access, decision cycles, component identity, enforcement and safety when it is pushed down to the commands a controller sends to each joint.
+projects: aegis-rm
 ---
 
 "Never trust, always verify" has become close to common sense in security, but follow the principle downward and it stops at the boundary of the device. A robot cell has firewalls and certificates at its edge and a login on the teach pendant, yet every command from the controller to a joint still runs on the assumption that "it's on the same bus, so it's fine." The [TEE and PCC post](/en/news/2026-10-confidential-computing-tee-pcc/) was about building systems on top of hardware isolation; this one goes the other way and asks what happens when zero trust is pushed all the way down to a robot's joints. The example is the most ordinary cell there is: parts arrive on a conveyor, a camera finds them, and a robot picks them and places them on a tray.

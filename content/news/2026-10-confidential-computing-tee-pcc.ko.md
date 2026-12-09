@@ -3,6 +3,7 @@ title: 기밀컴퓨팅 - TEE와 PCC
 date: 2026-10-13
 source: https://seungwoo.datasec.work/blog/ko/confidential-computing-tee-vs-pcc/
 summary: TEE를 쓰면 믿을 수 있는 AI 서비스가 될까요. 클라우드 기밀 컴퓨팅이 지켜 주는 범위와, Apple Private Cloud Compute(PCC)가 TEE 위에 더한 장치를 부품과 시스템의 관점에서 비교해 보았습니다.
+projects: aegis-rm
 ---
 
 요즘 AI 서비스마다 데이터를 안전하게 처리한다는 설명이 붙는데요, 그 근거로 자주 등장하는 게 TEE(신뢰 실행 환경)입니다. 다만 TEE라는 부품이 있다고 해서 사용자가 믿을 수 있는 AI 서비스가 바로 만들어지는 걸까요? [Apple Private Cloud Compute(PCC)](https://security.apple.com/blog/private-cloud-compute/)는 흔히 "Apple이 만든 기밀 컴퓨팅"으로 소개되지만, TEE와 같은 층위의 기술은 아닌 것 같아요. TEE는 프로세서가 제공하는 격리 공간이고, PCC는 그 격리 공간을 바닥에 깔고 여러 장치를 쌓아 올린 서비스 설계에 가깝습니다. 그래서 둘을 비교하는 건 우열을 가리기보다, 부품과 시스템 사이에 무엇이 비어 있고 PCC가 그 사이를 어떻게 메웠는지를 보는 일이 되겠죠.
