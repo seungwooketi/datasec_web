@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How far can we trust vibe coding? — AI Data and Security Research Center</title>
+<meta name="description" content="AI now opens pull requests larger than a person can read, and many of us merge them anyway. Some thoughts on trusting code nobody reviewed, and on formal verification, an old research topic that is being mentioned again.">
+<link rel="canonical" href="https://www.datasec.work/en/news/2026-12-vibe-coding-trust/">
+<link rel="alternate" hreflang="ko" href="https://www.datasec.work/ko/news/2026-12-vibe-coding-trust/">
+<link rel="alternate" hreflang="en" href="https://www.datasec.work/en/news/2026-12-vibe-coding-trust/">
+<link rel="alternate" hreflang="x-default" href="https://www.datasec.work/ko/news/2026-12-vibe-coding-trust/">
+<meta property="og:title" content="How far can we trust vibe coding? — AI Data and Security Research Center">
+<meta property="og:description" content="AI now opens pull requests larger than a person can read, and many of us merge them anyway. Some thoughts on trusting code nobody reviewed, and on formal verification, an old research topic that is being mentioned again.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.datasec.work/en/news/2026-12-vibe-coding-trust/">
+<meta property="og:site_name" content="AI Data and Security Research Center">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.datasec.work/assets/news/2026-12-vibe-coding-trust/flow-en.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="838">
+<meta property="og:image:alt" content="How far can we trust vibe coding?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-15">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/adsrc-symbol-16.svg?v=beb052aab2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=c2808c83d6">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png?v=cd0a9c8685">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png?v=6073ba875d">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/industry.css?v=c1939b180a">
+<link rel="stylesheet" href="/assets/site.css?v=3151b0ccaf">
+</head>
+<body data-lang="en">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav">
+<a href="/en/" class="nav-brand" aria-label="ADSRC — AI Data and Security Research Center"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false"><g fill="none" stroke="#5980A6" stroke-width="2.5"><rect x="6" y="6" width="24" height="24"/><rect x="18" y="18" width="24" height="24"/></g><rect x="18" y="18" width="12" height="12" fill="#5980A6"/></svg>
+<span class="brand-text"><b>ADSRC</b><em>AI Data and Security Research Center</em></span></a>
+<div class="navlinks"><a href="/en/#research">Research</a><a href="/en/research/">Projects</a><a href="/en/insights/" aria-current="page">Insights</a><a href="/en/news/">News</a><a href="/en/people/">People</a><a href="/en/collaborate/">Collaborate</a></div>
+<div class="seg langseg" role="group" aria-label="Language"><a class="seg-opt is-on" hreflang="en" href="/en/news/2026-12-vibe-coding-trust/" aria-current="true">EN</a><a class="seg-opt" hreflang="ko" href="/ko/news/2026-12-vibe-coding-trust/">한국어</a></div>
+<a class="btn btn-primary nav-cta" href="/en/collaborate/#contact">Contact</a>
+</nav>
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><a href="/en/insights/">Insights</a></li><li aria-current="page">How far can we trust vibe coding?</li></ol></nav>
+<main id="main">
+
+<div class="page narrow">
+<a class="back" href="/en/insights/">← Insights</a>
+<div class="num postdate">2026-12-15<span class="postby">Seungwoo Kum, Center Director</span></div>
+<h1 class="ht h-proj">How far can we trust vibe coding?</h1>
+
+
+
+<div class="prose"><p>It is getting hard to find a developer who still writes every line by hand. AI coding tools arrived only a short while ago, and as they improved, many developers moved to vibe coding without much ceremony.</p>
+<p>I still write software now and then, and to be honest I cannot remember the last time I opened Visual Studio Code on my Mac. I mostly use Claude, and almost all of my development now happens in Claude Code inside Claude Desktop.</p>
+<h3>Design in documents, implementation in sessions</h3>
+<p>The process starts from the use cases and requirements I give. Those are refined, functions are defined, functions are grouped into modules, and then the interfaces to those modules are defined. Each design step is saved as a document, and the functions are implemented in Claude sessions.</p>
+<figure class="newsfig"><div class="blueprint "><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><img src="/assets/news/2026-12-vibe-coding-trust/flow-en.png?v=3de747a968" alt="A design flow from use cases, requirements, functions, modules and interfaces to the final product, and an implementation flow from a Claude session through a branch per function, a pull request and human review to a merge into main" width="1600" height="838" loading="lazy" decoding="async"></div><figcaption>Each design step is saved as a document, and the implementation reaches main through a branch and a pull request. Human review sits between the pull request and the merge.</figcaption></figure>
+<p>The work is tracked in several ways. Code lives on GitHub, of course: nothing goes straight to main, each function gets its own branch, and it is merged through a pull request. In the PR the developer checks that the function is well designed and correctly implemented, then gives the order to merge. The final check is done by a person, so the project stays under control.</p>
+<p>... or does it?</p>
+<h3>Pull requests nobody reviews</h3>
+<p>Development with AI produces a lot of artifacts: GitHub issues, comments on those issues, and finally the PR. AI works faster than a person and considers more aspects of the problem at once, so a single PR holds far more to review than I expected. It is no longer about reading one function or one file. I have to understand how Claude built the whole thing.</p>
+<p>When a person writes the code, that person can explain the reasoning, the structure and the problem being solved. A vibe-coded PR is different. A large result appears all at once, with no human hand in it, and reviewing it properly takes real time and effort.</p>
+<p>... so, in truth, I merge most PRs with almost no review.</p>
+<h3>Luckily, I was not alone</h3>
+<p>Merging code I had not properly reviewed has felt like a debt I carry around. Yesterday, at the winter joint workshop of the KIPS (Korea Information Processing Society) AI Systems and Data Security &amp; Privacy research groups, a talk by Yunchan Ji of Samsung SDS on automating secure development with agents gave me an odd kind of comfort: I am not alone.</p>
+<p>According to the talk, as vibe coding spreads, many developers no longer review PRs themselves, and this unreviewed, AI-generated code is being recognized as a threat to the stability and security of systems.</p>
+<p>Public surveys say much the same. In a Sonar <a href="https://www.sonarsource.com/company/press-releases/sonar-data-reveals-critical-verification-gap-in-ai-coding/">survey</a> of more than 1,100 developers published early this year, 96% said they do not fully trust AI-generated code to be functionally correct, yet only 48% said they always check it before committing. We do not trust it, and we do not check it either. On the security side, a Veracode <a href="https://www.businesswire.com/news/home/20250730694951/en">report</a> that gave 80 coding tasks to more than 100 LLMs found security flaws in 45% of the generated code.</p>
+<h3>Back to the fundamentals of development and management</h3>
+<p>In this context formal verification, a research topic from decades ago, is starting to be mentioned as another tool for making vibe-coded software dependable.</p>
+<p>Formal verification means writing down the properties a program must satisfy as a specification, and proving mathematically that the code always satisfies it. The idea goes back at least to Hoare's 1969 <a href="https://doi.org/10.1145/363235.363259">paper</a>. The obstacle was cost. For seL4, a verified operating system kernel, about 8,700 lines of C needed roughly 200,000 lines of proof and about 20 person-years as of 2009. Outside a few fields such as avionics and cryptography, it rarely paid off.</p>
+<p>AI may change that. In a <a href="https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html">post</a> late last year, Martin Kleppmann pointed out that AI has become quite good at writing proofs, and that hallucination does not matter here because a proof checker rejects any invalid proof. Instead of people reviewing AI-written code, the AI proves that its own code is correct. There is even a word for it, "vericoding", by analogy with vibe coding. A <a href="https://arxiv.org/abs/2509.22908">benchmark paper</a> that tested LLMs on 12,504 formal specifications reported success rates from 27% in Lean to 82% in Dafny. The gap is still wide, but the numbers appear to be improving quickly.</p>
+<figure class="newsfig"><div class="blueprint "><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><img src="/assets/news/2026-12-vibe-coding-trust/kleppmann-quote.png?v=c347dfb0b0" alt="Two paragraphs from Martin Kleppmann&#x27;s post saying he would rather have the AI prove its code correct than have humans review it, and that the proof checker rejects any invalid proof" width="1180" height="536" loading="lazy" decoding="async"></div><figcaption>From Martin Kleppmann, 'Prediction: AI will make formal verification go mainstream' (2025-12-08). Source: martin.kleppmann.com</figcaption></figure>
+<figure class="newsfig"><div class="blueprint "><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><img src="/assets/news/2026-12-vibe-coding-trust/vericoding-abstract.png?v=46bb804cb7" alt="Title and abstract of the vericoding benchmark paper, which defines vericoding in contrast to vibe coding and reports success rates of 27% in Lean, 44% in Verus/Rust and 82% in Dafny on 12,504 formal specifications" width="1321" height="880" loading="lazy" decoding="async"></div><figcaption>Title and abstract of Bursuc et al., 'A benchmark for vericoding: formally verified program synthesis' (arXiv:2509.22908). Source: arxiv.org</figcaption></figure>
+<p>This does not settle the question. Once proofs are automated, the difficulty moves to the specification: someone still has to check that the proven property is the one we actually wanted. Perhaps the human role is shifting from reading code to writing down use cases, requirements and interfaces more precisely.</p>
+<h3>So, how far can we trust it?</h3>
+<p>Coding itself will keep getting easier with AI. Managing development so that it stays efficient, reliable and safe is a different matter, and it will need a good deal more thought. How much of an AI-written PR do you read before you merge?</p>
+<hr class="cr">
+<p>The center's related work is listed on the <a href="/en/research/">Research</a> page.</p></div>
+
+<p class="disclaimer">The articles in Insights reflect the personal views of their authors and do not represent the official position of KETI or the Center.</p>
+</div>
+
+</main>
+<footer>
+<span>AI Data and Security Research Center, Korea Electronics Technology Institute</span>
+<span><a class="mail " href="#" rel="nofollow"><span class="rev">rk.er.itek ]ta[ crsda</span></a></span>
+<span class="foot-domain"><a href="/assets/brochure/adsrc-brochure-en.pdf?v=2e51f9b001" target="_blank" rel="noopener">Brochure (PDF)</a><a href="/en/collaborate/#visit">Visit</a><a href="/en/">datasec.work</a></span>
+</footer>
+<script src="/assets/mail.js?v=3efc9f4535" defer></script>
+<script src="/assets/site.js?v=f57f906e5c" defer></script>
+</body>
+</html>

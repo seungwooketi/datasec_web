@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://www.datasec.work/ko/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.datasec.work/ko/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://www.datasec.work/ko/research/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://www.datasec.work/ko/insights/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.datasec.work/ko/insights/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://www.datasec.work/ko/news/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/ko/people/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/ko/collaborate/</loc><lastmod>2026-11-03</lastmod></url>
 <url><loc>https://www.datasec.work/ko/research/aegis-rm/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://www.datasec.work/ko/research/ai-security-research/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.datasec.work/ko/research/ai-security-research/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://www.datasec.work/ko/news/2026-12-vibe-coding-trust/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://www.datasec.work/ko/news/2026-12-ai-security-research-kickoff/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/ko/news/2026-12-smart-home-security-layers/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/ko/news/2026-11-ccs-2026-agent-security/</loc><lastmod>2026-11-23</lastmod></url>
@@ -21,14 +22,15 @@
 <url><loc>https://www.datasec.work/ko/news/2026-08-motie-two-awards/</loc><lastmod>2026-10-23</lastmod></url>
 <url><loc>https://www.datasec.work/ko/news/2026-08-site-open/</loc><lastmod>2026-10-13</lastmod></url>
 <url><loc>https://www.datasec.work/ko/news/2026-05-physical-security-contract/</loc><lastmod>2026-10-13</lastmod></url>
-<url><loc>https://www.datasec.work/en/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.datasec.work/en/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://www.datasec.work/en/research/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://www.datasec.work/en/insights/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.datasec.work/en/insights/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://www.datasec.work/en/news/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/en/people/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/en/collaborate/</loc><lastmod>2026-11-03</lastmod></url>
 <url><loc>https://www.datasec.work/en/research/aegis-rm/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://www.datasec.work/en/research/ai-security-research/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://www.datasec.work/en/research/ai-security-research/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://www.datasec.work/en/news/2026-12-vibe-coding-trust/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://www.datasec.work/en/news/2026-12-ai-security-research-kickoff/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/en/news/2026-12-smart-home-security-layers/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://www.datasec.work/en/news/2026-11-ccs-2026-agent-security/</loc><lastmod>2026-11-23</lastmod></url>

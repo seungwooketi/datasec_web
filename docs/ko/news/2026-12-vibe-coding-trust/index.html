@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브 코딩은 얼마나 믿을 수 있을까? — 인공지능데이터·보안연구센터</title>
+<meta name="description" content="인공지능이 만든 큰 PR을 사람이 다 읽지 못하고 merge 하게 되는 요즘, 검토되지 않은 코드를 어떻게 믿을 수 있을지에 대한 생각과 다시 언급되기 시작한 Formal Verification 이야기를 적어 보았습니다.">
+<link rel="canonical" href="https://www.datasec.work/ko/news/2026-12-vibe-coding-trust/">
+<link rel="alternate" hreflang="ko" href="https://www.datasec.work/ko/news/2026-12-vibe-coding-trust/">
+<link rel="alternate" hreflang="en" href="https://www.datasec.work/en/news/2026-12-vibe-coding-trust/">
+<link rel="alternate" hreflang="x-default" href="https://www.datasec.work/ko/news/2026-12-vibe-coding-trust/">
+<meta property="og:title" content="바이브 코딩은 얼마나 믿을 수 있을까? — 인공지능데이터·보안연구센터">
+<meta property="og:description" content="인공지능이 만든 큰 PR을 사람이 다 읽지 못하고 merge 하게 되는 요즘, 검토되지 않은 코드를 어떻게 믿을 수 있을지에 대한 생각과 다시 언급되기 시작한 Formal Verification 이야기를 적어 보았습니다.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.datasec.work/ko/news/2026-12-vibe-coding-trust/">
+<meta property="og:site_name" content="인공지능데이터·보안연구센터">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://www.datasec.work/assets/news/2026-12-vibe-coding-trust/flow-ko.png">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="838">
+<meta property="og:image:alt" content="바이브 코딩은 얼마나 믿을 수 있을까?">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-15">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/adsrc-symbol-16.svg?v=beb052aab2">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png?v=c2808c83d6">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/brand/favicon-64.png?v=cd0a9c8685">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon-180.png?v=6073ba875d">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@400;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/industry.css?v=c1939b180a">
+<link rel="stylesheet" href="/assets/site.css?v=3151b0ccaf">
+</head>
+<body data-lang="ko">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<nav class="nav">
+<a href="/ko/" class="nav-brand" aria-label="ADSRC — 인공지능데이터·보안연구센터"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true" focusable="false"><g fill="none" stroke="#5980A6" stroke-width="2.5"><rect x="6" y="6" width="24" height="24"/><rect x="18" y="18" width="24" height="24"/></g><rect x="18" y="18" width="12" height="12" fill="#5980A6"/></svg>
+<span class="brand-text"><b>ADSRC</b><em>AI Data and Security Research Center</em></span></a>
+<div class="navlinks"><a href="/ko/#research">연구</a><a href="/ko/research/">과제</a><a href="/ko/insights/" aria-current="page">인사이트</a><a href="/ko/news/">소식</a><a href="/ko/people/">구성원</a><a href="/ko/collaborate/">협력</a></div>
+<div class="seg langseg" role="group" aria-label="언어"><a class="seg-opt" hreflang="en" href="/en/news/2026-12-vibe-coding-trust/">EN</a><a class="seg-opt is-on" hreflang="ko" href="/ko/news/2026-12-vibe-coding-trust/" aria-current="true">한국어</a></div>
+<a class="btn btn-primary nav-cta" href="/ko/collaborate/#contact">문의하기</a>
+</nav>
+<nav class="crumbs" aria-label="경로"><ol><li><a href="/ko/">홈</a></li><li><a href="/ko/insights/">인사이트</a></li><li aria-current="page">바이브 코딩은 얼마나 믿을 수 있을까?</li></ol></nav>
+<main id="main">
+
+<div class="page narrow">
+<a class="back" href="/ko/insights/">← 인사이트</a>
+<div class="num postdate">2026-12-15<span class="postby">금승우 센터장</span></div>
+<h1 class="ht h-proj">바이브 코딩은 얼마나 믿을 수 있을까?</h1>
+
+
+
+<div class="prose"><p>최근에는 주변에서 모든 코딩을 손수 하는 개발자를 찾아보기 힘들게 되어 가고 있는 것 같습니다. 다양한 인공지능 서비스들이 개발용 도구들을 앞다투어 출시한 게 불과 얼마 전인 것 같은데, 이 도구들의 성능이 점점 좋아지면서 많은 개발자들이 매우 자연스럽게 바이브 코딩으로 이동하게 된 것 같아요.</p>
+<p>사실 저도 간간이 개발을 하고는 있습니다마는, 솔직히 말씀드려서 Visual Studio Code를 제 맥에서 실행시킨 지가 언제인지 잘 기억이 나지 않습니다. 저는 Claude를 주력으로 쓰고 있는데요, Claude Desktop에서 제공하는 Claude Code로 거의 모든 개발을 진행하고 있지요.</p>
+<h3>설계는 문서로, 구현은 세션에서</h3>
+<p>이 과정은 제가 제시한 유즈케이스와 요구사항을 구체화하는 것에서 시작해서, 각 기능을 정의하고, 기능들을 조합하여 모듈을 구성한 후, 이 모듈에 접근할 수 있는 인터페이스의 정의로 이어집니다. 각 설계는 문서로 저장되고, 해당 기능들을 Claude의 세션에서 개발하는 형태입니다.</p>
+<figure class="newsfig"><div class="blueprint "><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><img src="/assets/news/2026-12-vibe-coding-trust/flow-ko.png?v=fed4da69c4" alt="유즈케이스, 요구사항, 기능, 모듈 구성, 인터페이스 구성을 거쳐 최종 형상에 이르는 설계 흐름과, Claude 세션, 기능별 브랜치, PR, 사람의 검토, main merge로 이어지는 구현 흐름을 나타낸 그림" width="1600" height="838" loading="lazy" decoding="async"></div><figcaption>설계는 단계마다 문서로 남기고, 구현은 기능별 브랜치와 PR을 거쳐 main에 반영합니다. 사람의 검토는 PR과 merge 사이에 놓여 있습니다.</figcaption></figure>
+<p>이 과정은 다양한 개발 형상으로 관리되는데요, 특히 코드는 아무래도 GitHub을 사용하게 되고, main 브랜치를 직접 쓰지 않고 기능별로 별도의 브랜치를 만들어 구현한 후 PR을 통해 merge 하는 형태로 구성하게 됩니다. 각 기능이 잘 구성되었는지, 구현에 문제는 없는지, 이런 것들을 각 브랜치의 PR 과정에서 개발자가 직접 검증하고 최종 merge 명령을 내리게 되지요. 결국 최종 검증을 사람이 하게 되기 때문에 지속적인 관리를 할 수 있습니다.</p>
+<p>... 과연 그럴까요?</p>
+<h3>리뷰되지 않는 PR</h3>
+<p>저는 개발을 진행하는 중에 정말 많은 개발 산출물을 만나게 됩니다. 다양한 GitHub 이슈, 이슈에 달리는 코멘트, 그리고 최종 PR까지요. 인공지능으로 바이브 코딩을 진행할 때에는 사람이 할 때보다 개발 속도가 빠르고 개발의 다양한 방면을 함께 고려하기 때문에, 한 번 PR이 올라올 때 검토해야 하는 양은 생각보다 월등히 많아집니다. 단순히 한 기능, 한 코드를 보는 수준이 아니라, Claude가 어떻게 개발했는지를 전체적으로 이해해야 하는 상황이 발생하죠.</p>
+<p>사람이 개발했을 때에는 그 사람이 어떤 논리로 개발을 했고, 어떤 구성으로 배치해서 어떤 문제를 해결했는지 말로 설명해 줄 수 있습니다. 반면 바이브 코딩에서 만나는 PR은 사람이 전혀 손을 대지 않은 상태에서 갑자기 큰 규모의 개발 결과를 만나야 하기 때문에, 리뷰에 시간과 공을 많이 들여야 합니다.</p>
+<p>... 그래서, 사실은 리뷰를 거의 하지 않고 PR merge를 진행하고 있습니다.</p>
+<h3>다행히, 저는 혼자가 아니었습니다</h3>
+<p>제대로 리뷰하지 않은 코드들을 믿고 merge 하다 보니 늘 이게 뭔가 마음의 부채같이 남아 있었는데요, 어제 한국정보처리학회 AI시스템연구회와 데이터보안&amp;프라이버시연구회의 겨울 공동 워크샵에서 삼성SDS 지윤찬 랩장님의 발표("Agent 기반의 개발보안 자동화")를 들으면서, 아 내가 혼자가 아니었구나... 라는 일종의 위안을 얻을 수 있었습니다.</p>
+<p>발표에 따르면 바이브 코딩이 진행되면서 많은 개발자들이 PR 리뷰를 직접 하지 않고 있으며, 이렇게 '검토되지 않고 인공지능을 통해 생성된 코드'들이 시스템의 안정성과 보안에 위협이 될 수 있음을 확인하고 있다고 합니다.</p>
+<p>공개된 조사들도 비슷한 이야기를 하고 있는 것 같아요. Sonar가 올해 초 개발자 1,100여 명을 조사한 <a href="https://www.sonarsource.com/company/press-releases/sonar-data-reveals-critical-verification-gap-in-ai-coding/">결과</a>를 보면, 응답자의 96%가 인공지능이 만든 코드의 기능적 정확성을 완전히 믿지는 않는다고 답했는데, 커밋 전에 항상 확인한다는 응답은 48%에 그쳤습니다. 믿지는 않지만 다 확인하지도 못하는 셈이죠. 보안 쪽에서는 Veracode가 100개가 넘는 LLM에 80개의 코딩 과제를 주고 살펴본 <a href="https://www.businesswire.com/news/home/20250730694951/en">보고서</a>에서, 생성된 코드의 45%에 보안 취약점이 들어 있었다고 밝힌 바 있구요.</p>
+<h3>원론적인 개발 및 관리 방법론으로의 회귀</h3>
+<p>이 과정에서, 수십 년 전의 연구 토픽이었던 Formal Verification 기법이 바이브 코딩의 안정성을 확보할 수 있는 또 다른 도구로 언급되기 시작하고 있는 것 같습니다.</p>
+<p>Formal Verification은 프로그램이 지켜야 할 성질을 명세로 적고, 코드가 그 명세를 항상 만족한다는 것을 수학적으로 증명하는 방법인데요, 거슬러 올라가면 Hoare의 1969년 <a href="https://doi.org/10.1145/363235.363259">논문</a>까지 닿는 오래된 주제입니다. 다만 비용이 문제였죠. 검증된 운영체제 커널로 알려진 seL4의 경우, 2009년 기준으로 약 8,700줄의 C 코드를 검증하는 데 20만 줄 정도의 증명과 20인년 정도의 노력이 들었다고 합니다. 그래서 항공이나 암호 같은 일부 분야를 제외하면 널리 쓰이기는 어려웠습니다.</p>
+<p>그런데 인공지능이 이 비용 구조를 바꿀 수 있다는 이야기가 나오고 있습니다. Martin Kleppmann은 작년 말의 <a href="https://martin.kleppmann.com/2025/12/08/ai-formal-verification.html">글</a>에서, 인공지능이 증명을 쓰는 일을 꽤 잘하게 되었고, 틀린 증명은 증명 검사기가 걸러 주기 때문에 환각이 문제가 되지 않는다는 점을 짚었는데요. 사람이 인공지능의 코드를 리뷰하는 대신, 인공지능이 자기 코드가 맞다는 것을 증명하게 하자는 것이죠. 바이브 코딩에 빗대어 'vericoding'이라는 말도 등장했습니다. formal specification 12,504개로 LLM을 시험한 <a href="https://arxiv.org/abs/2509.22908">벤치마크 논문</a>에서는 검증 언어에 따라 성공률이 27%(Lean)에서 82%(Dafny)까지로 나타났는데, 아직 차이가 크기는 하지만 빠르게 좋아지고 있는 것으로 보입니다.</p>
+<figure class="newsfig"><div class="blueprint "><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><img src="/assets/news/2026-12-vibe-coding-trust/kleppmann-quote.png?v=c347dfb0b0" alt="Martin Kleppmann의 글 가운데, 사람이 인공지능의 코드를 리뷰하는 대신 인공지능이 자기 코드가 맞다는 것을 증명하게 하고, 틀린 증명은 증명 검사기가 걸러 준다고 설명하는 두 문단의 캡처" width="1180" height="536" loading="lazy" decoding="async"></div><figcaption>Martin Kleppmann, 'Prediction: AI will make formal verification go mainstream' (2025-12-08)의 일부. 출처: martin.kleppmann.com</figcaption></figure>
+<figure class="newsfig"><div class="blueprint "><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><img src="/assets/news/2026-12-vibe-coding-trust/vericoding-abstract.png?v=46bb804cb7" alt="vericoding 벤치마크 논문의 제목과 초록 캡처. 바이브 코딩과 대비해 vericoding을 정의하고, formal specification 12,504개에 대한 성공률이 Lean 27%, Verus/Rust 44%, Dafny 82%라고 적혀 있음" width="1321" height="880" loading="lazy" decoding="async"></div><figcaption>Bursuc 외, 'A benchmark for vericoding: formally verified program synthesis' (arXiv:2509.22908)의 제목과 초록. 출처: arxiv.org</figcaption></figure>
+<p>물론 이것으로 고민이 끝나는 것은 아닌 것 같아요. 증명이 자동화되면 어려움은 명세 쪽으로 옮겨 갑니다. 증명된 성질이 정말 내가 원했던 성질인지는 여전히 누군가 확인해야 하니까요. 어쩌면 사람의 역할이 코드를 읽는 일에서, 앞에서 말씀드린 유즈케이스와 요구사항, 인터페이스를 더 정확히 적는 일로 옮겨 가는 것일 수도 있겠다는 생각이 듭니다.</p>
+<h3>그래서, 얼마나 믿을 수 있을까요?</h3>
+<p>코딩 자체의 난이도는 인공지능의 활용을 통해 계속 내려갈 것이 자명해 보입니다. 다만 개발의 관리 측면에서 효율성, 안정성, 안전성을 보장하기 위한 방법들에 대해서는 앞으로도 많은 고민이 필요할 것 같네요. 여러분은 인공지능이 올린 PR을 어디까지 읽고 merge 하고 계신가요?</p>
+<hr class="cr">
+<p>센터의 관련 연구는 <a href="/ko/research/">연구</a> 페이지에 정리되어 있습니다.</p></div>
+
+<p class="disclaimer">인사이트에 실린 글은 저자 개인의 견해이며, 한국전자기술연구원 또는 센터의 공식 입장을 나타내지 않습니다.</p>
+</div>
+
+</main>
+<footer>
+<span>한국전자기술연구원 인공지능데이터·보안연구센터</span>
+<span><a class="mail " href="#" rel="nofollow"><span class="rev">rk.er.itek ]ta[ crsda</span></a></span>
+<span class="foot-domain"><a href="/assets/brochure/adsrc-brochure-ko.pdf?v=8f25ba128d" target="_blank" rel="noopener">센터 소개 자료(PDF)</a><a href="/ko/collaborate/#visit">찾아오시는 길</a><a href="/ko/">datasec.work</a></span>
+</footer>
+<script src="/assets/mail.js?v=3efc9f4535" defer></script>
+<script src="/assets/site.js?v=f57f906e5c" defer></script>
+</body>
+</html>
