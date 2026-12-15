@@ -6,6 +6,8 @@ projects: ai-security-research
 summary: AI now opens pull requests larger than a person can read, and many of us merge them anyway. Some thoughts on trusting code nobody reviewed, and on formal verification, an old research topic that is being mentioned again.
 ---
 
+![A robotic arm keeps loading stacks of paper onto a conveyor belt while one person at a desk inspects a single sheet with a magnifying glass, and the rest of the stacks roll unread into a building](/assets/news/2026-12-vibe-coding-trust/hero.png)
+
 It is getting hard to find a developer who still writes every line by hand. AI coding tools arrived only a short while ago, and as they improved, many developers moved to vibe coding without much ceremony.
 
 I still write software now and then, and to be honest I cannot remember the last time I opened Visual Studio Code on my Mac. I mostly use Claude, and almost all of my development now happens in Claude Code inside Claude Desktop.
