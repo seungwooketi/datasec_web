@@ -58,4 +58,4 @@ Formal Verification은 프로그램이 지켜야 할 성질을 명세로 적고,
 
 ---
 
-센터의 관련 연구는 [연구](/ko/research/) 페이지에 정리되어 있습니다.
+센터의 관련 연구는 [연구](/ko/research/) 페이지에 정리되어 있습니다. 이 글은 센터장의 [개인 블로그](https://seungwoo.datasec.work/blog/ko/vibe-coding-trust/)에도 실려 있습니다.

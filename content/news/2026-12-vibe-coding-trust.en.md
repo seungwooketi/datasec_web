@@ -58,4 +58,4 @@ Coding itself will keep getting easier with AI. Managing development so that it 
 
 ---
 
-The center's related work is listed on the [Research](/en/research/) page.
+The center's related work is listed on the [Research](/en/research/) page. This post also appears on the author's [personal blog](https://seungwoo.datasec.work/blog/2026/vibe-coding-trust/).
