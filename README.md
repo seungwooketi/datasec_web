@@ -13,7 +13,7 @@ python3 -m http.server 8770 --directory docs
 
 ```
 01. 센터 현황/*.xlsx        정본. 사람이 회사 시스템에서 내려받아 갱신한다
-   └─ tools/pull_from_sot.py    사내에서만 돈다 (openpyxl + keti-kb 어댑터)
+   └─ tools/pull_from_sot.py    사내에서만 돈다 (openpyxl + tools/sot_xlsx.py)
         └─ data/*.json          커밋된다. ⭐ 사이트가 읽는 것은 이것뿐이다
              └─ PR              리뷰가 곧 "무엇을 공개할지"의 결정이다
                   └─ docs/      build.py 산출물. Pages 가 그대로 서빙한다
@@ -31,7 +31,9 @@ python3 -m http.server 8770 --directory docs
 (과제 상태 전환) PR 이 열린다.
 
 ```bash
-python3 tools/sot_pr.py --dry-run          # 무엇을 할지만 (keti-kb venv 파이썬으로)
+python3.13 -m venv .venv && .venv/bin/pip install -r tools/requirements-test.txt   # 처음 한 번
+.venv/bin/python -m pytest tools            # 정본 판독기와 두레이 토큰 시험(지어낸 값만 쓴다)
+.venv/bin/python tools/sot_pr.py --dry-run  # 무엇을 할지만
 cp ops/com.datasec.sot-pr.plist ~/Library/LaunchAgents/
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.datasec.sot-pr.plist
 launchctl kickstart gui/$(id -u)/com.datasec.sot-pr   # 지금 한 번

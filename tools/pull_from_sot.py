@@ -29,7 +29,6 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KETI_KB = pathlib.Path(os.environ.get("KETI_KB", pathlib.Path.home() / "work" / "keti-kb"))
 SOT_DIR = pathlib.Path(os.environ.get(
     "KETI_SOT",
     pathlib.Path.home() / "Library/CloudStorage/GoogleDrive-seungwoo.kum@gmail.com"
@@ -59,20 +58,15 @@ def norm(name: str) -> str:
     return re.sub(r"\s+", " ", _PREFIX.sub("", name or "")).strip()
 
 
-def load_adapter():
-    """정본 어댑터는 keti-kb 가 갖는다 — 여기서 파서를 두 벌 만들지 않는다."""
-    sys.path.insert(0, str(KETI_KB))
+def load_reader():
+    """The reader is `tools/sot_xlsx.py`. It needs openpyxl, which the build of the site does not."""
     try:
-        from kb.adapters.sot import xlsx  # noqa: E402
-    except Exception as exc:                     # pragma: no cover
-        print(f"⛔ 정본 어댑터를 못 읽었다: {exc}\n"
-              f"   KETI_KB={KETI_KB} 가 맞는지, openpyxl 이 있는지 보라.", file=sys.stderr)
+        import sot_xlsx
+    except ImportError as exc:                   # pragma: no cover
+        print(f"⛔ 정본 판독기를 못 읽었다: {exc}\n"
+              "   .venv 의 파이썬으로 돌린다(README, tools/requirements.txt).", file=sys.stderr)
         raise SystemExit(2)
-    if not hasattr(xlsx, "read_staff"):          # pragma: no cover
-        print("⛔ keti-kb 의 정본 어댑터가 옛 판이다(read_staff 없음) — keti-kb 를 최신으로 받아라.",
-              file=sys.stderr)
-        raise SystemExit(2)
-    return xlsx
+    return sot_xlsx
 
 
 def main() -> int:
@@ -82,7 +76,7 @@ def main() -> int:
                     help="결과를 JSON 으로 적는다(tools/sot_pr.py 가 읽는다). ⚠️ 이름이 들어간다 — 공개 위치에 두지 않는다")
     args = ap.parse_args()
 
-    xlsx = load_adapter()
+    xlsx = load_reader()
     read = xlsx.read_all(SOT_DIR)
     errors = [f"{r.name}: {e}" for r in read.values() for e in r.errors]
     warnings = [w for r in read.values() for w in r.warnings]

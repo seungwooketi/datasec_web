@@ -15,7 +15,7 @@
    새 과제명, 새 사람 이름, 실패 사유의 원문은 **두레이 업무에만** 적는다 — PR 이 곧 공개 결정이 아니다.
 ⛔ **조용히 실패하지 않는다.** 정본을 못 읽거나 빌드가 막히면 두레이 업무를 연다. 본인 계정으로 연 PR 은
    GitHub 이 본인에게 알리지 않으므로, PR 을 열었을 때도 두레이로 알린다.
-⚠️ 두레이 토큰은 keti-kb 와 같은 키체인 항목(`kb-dooray`)을 읽는다(`resolve_token`). cron 에서는 키체인을 못
+⚠️ 두레이 토큰은 키체인 항목 `kb-dooray` 에서 읽는다(`tools/dooray_http.py`). cron 에서는 키체인을 못
    읽으므로 LaunchAgent(`ops/com.datasec.sot-pr.plist`)로 돈다.
 """
 from __future__ import annotations
@@ -29,11 +29,12 @@ import pathlib
 import subprocess
 import sys
 
+from dooray_http import API_BASE, request, resolve_token
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-KETI_KB = pathlib.Path(os.environ.get("KETI_KB", pathlib.Path.home() / "work" / "keti-kb"))
-PY = os.environ.get("SOT_PYTHON", str(KETI_KB / ".venv" / "bin" / "python"))
+PY = os.environ.get("SOT_PYTHON", str(ROOT / ".venv" / "bin" / "python"))
 """openpyxl 이 있는 파이썬. ⭐ LaunchAgent 가 띄우는 실행 파일과 같게 둔다 — 구글드라이브 폴더 접근 권한(TCC)이
-그 실행 파일의 것이다(keti-kb 의 `ops/com.keti.kb-doctor-alert.plist` 주석)."""
+그 실행 파일의 것이다. 새 .venv 는 처음 한 번 사람이 그 권한을 허용한다."""
 CACHE = pathlib.Path.home() / "Library" / "Caches" / "datasec-sot-pr"
 WT = CACHE / "wt"
 REPO = "seungwooketi/datasec_web"
@@ -74,22 +75,17 @@ def dooray(subject: str, body: str, *, dry: bool) -> str:
     if dry:
         print(f"[dry-run] 두레이 업무: {subject}\n{body}")
         return "dry-run"
-    sys.path.insert(0, str(KETI_KB))
-    try:
-        from kb.adapters.notify.dooray import API_BASE, _urllib_http, resolve_token
-    except Exception as e:                                     # noqa: BLE001
-        return f"keti-kb 두레이 어댑터를 못 읽음: {type(e).__name__}"
     token, problem = resolve_token(DOORAY_KEYCHAIN)
     if not token:
         return f"두레이 토큰 없음: {problem or '키체인 항목 없음'}"
     head = {"Authorization": f"dooray-api {token}", "Accept": "application/json",
             "Content-Type": "application/json"}
     try:
-        st, me = _urllib_http("GET", API_BASE + "/common/v1/members/me", head, None, 10)
+        st, me = request("GET", API_BASE + "/common/v1/members/me", head, None, 10)
         me_id = str(((me or {}).get("result") or {}).get("id") or "")
         if st >= 400 or not me_id:
             return f"두레이 me 조회 실패(HTTP {st})"
-        st, got = _urllib_http("POST", f"{API_BASE}/project/v1/projects/{DOORAY_PROJECT}/posts", head, {
+        st, got = request("POST", f"{API_BASE}/project/v1/projects/{DOORAY_PROJECT}/posts", head, {
             "subject": subject[:200],
             "body": {"mimeType": "text/x-markdown", "content": body},
             "users": {"to": [{"type": "member", "member": {"organizationMemberId": me_id}}]},
@@ -133,9 +129,8 @@ def main() -> int:
         run(["git", "-C", str(ROOT), "worktree", "add", "-q", "--detach", str(WT), REF])
 
         report_path.unlink(missing_ok=True)
-        env = {**os.environ, "KETI_KB": str(KETI_KB)}
         pull = run([PY, "tools/pull_from_sot.py", "--write", "--report", str(report_path)],
-                   cwd=WT, env=env, check=False)
+                   cwd=WT, check=False)
         rep = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
         if pull.returncode != 0:
             raise Failure(f"정본을 못 읽었다(pull_from_sot 종료코드 {pull.returncode})",
@@ -199,7 +194,7 @@ def main() -> int:
     except Failure as f:
         detail = (f.detail or "").strip().splitlines()[-15:]
         body = bullets([f.what, *detail, "로그: ~/Library/Logs/datasec-sot-pr.log",
-                        "다시 돌리기: python tools/sot_pr.py (datasec_web 에서, keti-kb venv 파이썬)"])
+                        "다시 돌리기: python tools/sot_pr.py (datasec_web 에서, .venv 파이썬)"])
         print(dooray(f"datasec.work 정본 갱신 실패 ({today.isoformat()})", body, dry=dry))
         return 1
     finally:
