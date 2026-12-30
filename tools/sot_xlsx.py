@@ -168,6 +168,11 @@ PROJECT_HEADS = {
 AGENCY_SAME = {"과기정통부": "과기부", "문체부": "문화부"}
 
 
+ACCOUNT_HEADS = {"과제": "name", "과제기간": "project_no", "계정기간": "account_no", "책임자": "pi"}
+"""The other export of the same list, one row per account. A heading covers several cells: `과제기간` and `계정기간` the
+number, the start and the end, `책임자` the name and the employee number. The last one is never read."""
+
+
 def read_projects(path: pathlib.Path | str) -> SotRead:
     out = SotRead(name=pathlib.Path(path).name)
     wb = openpyxl.load_workbook(pathlib.Path(path), data_only=True, read_only=True)
@@ -195,6 +200,10 @@ def _exact_heads(row, heads: dict[str, str]) -> dict[str, int]:
 
 
 def _read_project_sheet(ws, out: SotRead) -> None:
+    first = next(ws.iter_rows(max_row=1, max_col=60, values_only=True), ())
+    if len(cols := _exact_heads(first, ACCOUNT_HEADS)) == len(ACCOUNT_HEADS):
+        _read_account_rows(ws, first, cols, out)
+        return
     rows = ws.iter_rows(max_col=60, values_only=True)
     hrow, cols = -1, {}
     head = None
@@ -247,6 +256,37 @@ def _read_project_sheet(ws, out: SotRead) -> None:
         out.projects.append(SotProject(
             name=name, standing="수행", project_no=proj_no, account_no=acct_no,
             start=start, end=end, pi=pi, role=n_proj or n_acct))
+
+
+def _read_account_rows(ws, head, cols: dict[str, int], out: SotRead) -> None:
+    c_no = cols["project_no"]
+    empty = (c_no + 1, c_no + 2, cols["account_no"] + 1, cols["account_no"] + 2, cols["pi"] + 1)
+    if any(j < len(head) and head[j] not in (None, "") for j in empty):
+        out.errors.append(f"{PROJECT_SHEET}: 머리글 오른쪽의 이어진 칸이 비어 있지 않다")
+        return
+    for n, row in enumerate(ws.iter_rows(min_row=2, max_col=60, values_only=True), start=2):
+        name = _txt(row[cols["name"]])
+        if not name or name.startswith("합계") or _is_example(name):
+            continue
+        codes = []
+        for label, key in (("과제번호", "project_no"), ("계정", "account_no")):
+            code = _txt(row[cols[key]])
+            if code and not KETI_CODE.match(code):
+                out.warnings.append(f"{PROJECT_SHEET}:{n} {label} 모양이 아니다 — 비운다")
+                code = None
+            codes.append(code)
+        start, end = _date(row[c_no + 1]), _date(row[c_no + 2])
+        if not (start and end):
+            out.warnings.append(f"{PROJECT_SHEET}:{n} 과제 기간을 못 읽었다 — {name[:30]}")
+        n_proj, n_acct = decode(codes[0] or "")[1], decode(codes[1] or "")[1]
+        if n_proj and n_acct and n_proj != n_acct:
+            out.warnings.append(f"{PROJECT_SHEET}:{n} 성격 어긋남 — 과제번호 {n_proj} · 계정 {n_acct}")
+        pi = _txt(row[cols["pi"]])
+        if pi and re.search(r"\d", pi):
+            out.warnings.append(f"{PROJECT_SHEET}:{n} 책임자 이름에 숫자가 있다 — 비운다")
+            pi = None
+        out.projects.append(SotProject(name=name, standing="수행", project_no=codes[0], account_no=codes[1],
+                                       start=start, end=end, pi=pi, role=n_proj or n_acct))
 
 
 ROSTER_SHEET = "명단"

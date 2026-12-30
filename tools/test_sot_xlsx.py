@@ -60,6 +60,20 @@ def test_a_project_is_read_by_exact_headings_and_nothing_else_of_its_row(tmp_pat
     assert HIDDEN not in dataclasses.astuple(p)
 
 
+def test_the_export_by_account_is_read_too_without_the_employee_number(tmp_path) -> None:
+    head = ["과제", "과제기간", None, None, "계정기간", None, None, "책임자", None, "실행예산"]
+    day = dt.datetime
+    good = ["(C)가상 과제", "444X0001", day(2024, 6, 1), day(2026, 12, 31), "444X0002", day(2026, 1, 1), day(2026, 6, 30), "김가상", HIDDEN, HIDDEN]
+    r = xlsx.read_projects(projects(tmp_path, good, ["합계"], head=head))
+    assert not r.errors and not r.warnings
+    assert r.projects == [xlsx.SotProject("(C)가상 과제", "수행", "444X0001", "444X0002", "2024-06-01", "2026-12-31", "김가상", "참여(공동)")]
+    bad = ["다른 과제", "441X0001", None, None, "444X0002", None, None, "0000", HIDDEN, HIDDEN]
+    r = xlsx.read_projects(projects(tmp_path, bad, head=head))
+    assert r.projects[0].pi is None and len(r.warnings) == 3
+    head[8] = "사번"
+    assert xlsx.read_projects(projects(tmp_path, good, head=head)).errors
+
+
 def test_what_does_not_fit_is_reported(tmp_path) -> None:
     def warned(**changed) -> str:
         return " ".join(xlsx.read_projects(projects(tmp_path, row(**changed))).warnings)
