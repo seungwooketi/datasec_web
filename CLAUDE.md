@@ -32,7 +32,7 @@ python3 -m http.server 8770 --directory docs
 
 ```
 01. 센터 현황/*.xlsx        사내 정본. 사람이 회사 시스템에서 내려받아 갱신
-   └─ tools/pull_from_sot.py    사내에서만 돈다 (openpyxl + keti-kb 어댑터)
+   └─ tools/pull_from_sot.py    사내에서만 돈다 (openpyxl + tools/sot_xlsx.py)
         └─ data/*.json          커밋된다. ⭐ 사이트가 읽는 것은 이것뿐이다
              └─ PR              리뷰가 곧 "무엇을 공개할지"의 결정이다
                   └─ docs/      build.py 산출물. Pages 가 그대로 서빙
@@ -62,7 +62,8 @@ python3 -m http.server 8770 --directory docs
 
 새 과제, 새 사람은 **자동으로 싣지 않고 보고만 한다** - slug 와 영문 이름이 없기 때문이다.
 ⛔ 못 읽으면(파일, 시트, 머리글 없음, 수행 과제 0건, 대응표 밖 직위, 사이트 과제에 못 붙인 참여) **종료코드 1** 이고
-`data/` 를 쓰지 않는다. 파서는 keti-kb 의 정본 어댑터 하나다(`KETI_KB`).
+`data/` 를 쓰지 않는다. 파서는 `tools/sot_xlsx.py` 하나다. 이 리포의 `.venv` 로 돌리고(`tools/requirements.txt`),
+고치면 `.venv/bin/python -m pytest tools` 를 돌린다. ⛔ 판독기와 시험에 실제 이름, 과제, 번호, 건수를 적지 않는다.
 
 매달 1일 10:00 LaunchAgent 가 `tools/sot_pr.py` 로 이 도구를 돌려 PR 을 열고 두레이 @swkum 업무로 알린다.
 ⛔ **PR 본문과 커밋 메시지는 공개다**(공개 리포). 이미 사이트에 있는 값의 변경(slug 단위)과 건수만 싣고,
