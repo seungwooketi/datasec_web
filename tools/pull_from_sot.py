@@ -17,7 +17,8 @@
    보고만 하고 사람이 채운다. 그래야 번역되지 않은 제목이 대외 페이지로 새지 않는다.
 ⛔ **못 읽었으면 실패다**(종료코드 1). 정본 서식이 바뀌어 0건을 읽고도 「바뀐 값 없음」으로
    끝난 적이 있다. 오류가 있으면 `--write` 도 하지 않는다.
-⛔ **올해 파일이 없거나 덜 찼으면 실패다.** 무엇이 빠졌는지 적고 멈춘다(`sot_complete.py`).
+⛔ **올해 파일이 없거나 덜 찼으면 쓰지 않고 멈춘다**(종료코드 3, 기다림). 무엇이 빠졌는지 적는다(`sot_complete.py`).
+   다른 오류도 있으면 실패(1)가 먼저다.
 ⚠️ 이 스크립트는 openpyxl 이 필요하고 정본 폴더에 닿아야 한다. **사이트 빌드에는 필요 없다.**
 """
 from __future__ import annotations
@@ -59,6 +60,10 @@ def norm(name: str) -> str:
     return re.sub(r"\s+", " ", _PREFIX.sub("", name or "")).strip()
 
 
+WAITING = 3
+"""종료코드: 읽는 데 문제는 없고 올해 파일이 다 차기를 기다린다."""
+
+
 def load_reader():
     """The reader is `tools/sot_xlsx.py`. It needs openpyxl, which the build of the site does not."""
     try:
@@ -91,7 +96,7 @@ def main() -> int:
     read = xlsx.read_all(SOT_DIR)
     errors = [f"{r.name}: {e}" for r in read.values() for e in r.errors]
     warnings = [w for r in read.values() for w in r.warnings]
-    errors += [f"정본이 아직 다 안 찼다: {e}" for e in incomplete()]
+    waiting = incomplete()
 
     # ── ① 과제 ─────────────────────────────────────────────────────────
     running = [p for p in read["projects"].projects if p.standing == "수행"]
@@ -185,7 +190,7 @@ def main() -> int:
         got[slug] = "lead" if row.role == "책임자" or got.get(slug) == "lead" else "member"
         w = load.setdefault(row.person, {})
         w[slug] = w.get(slug, 0.0) + sum(getattr(row, "months", ()) or ())
-    if unmatched:
+    if unmatched and not waiting:                # 덜 찬 목록에는 짝이 없는 참여가 당연히 있다 — 아래에 찍기만 한다
         errors.append(f"사이트 과제에 못 붙인 참여 {len(unmatched)}건 — 아래 '미매칭' 을 보라")
     p_changed: list[str] = []
     not_listed = 0
@@ -231,7 +236,7 @@ def main() -> int:
                 print(f"   {x}")
     if args.report:
         pathlib.Path(args.report).write_text(json.dumps({
-            "ok": not errors, "errors": errors, "warnings": warnings,
+            "ok": not errors and not waiting, "errors": errors, "waiting": waiting, "warnings": warnings,
             "counts": {"running": len(running), "staff": len(staff), "listed": len(listed)},
             "changed": {"projects": changed, "members": m_changed, "participation": p_changed},
             "pending": {"new_projects": unseen, "gone": gone, "new_people": roster_only,
@@ -243,6 +248,11 @@ def main() -> int:
             print(f"⛔ {e}", file=sys.stderr)
         print("\n⛔ 정본을 제대로 못 읽었다 — data/ 를 고치지 않는다.", file=sys.stderr)
         return 1
+    if waiting:
+        print("\n⏸ 정본이 아직 다 안 찼다 — data/ 를 고치지 않고 기다린다.")
+        for e in waiting:
+            print(f"   {e}")
+        return WAITING
 
     if args.write and (changed or m_changed or p_changed):
         if changed:

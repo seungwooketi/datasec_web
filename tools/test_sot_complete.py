@@ -87,3 +87,15 @@ def test_a_misspelled_or_missing_key_stops_the_tool(tmp_path) -> None:
     p.write_text(json.dumps(cfg), encoding="utf-8")
     with pytest.raises(ValueError, match="everyone_has"):
         sc.load_config(p)
+
+
+@pytest.mark.parametrize(("day", "quiet"), [((1, 2), True), ((2, 28), True), ((3, 1), False), ((12, 1), False)])
+def test_the_wait_is_expected_only_early_in_the_year(day, quiet) -> None:
+    assert sc.wait_is_expected(sc.load_config(), dt.date(2027, *day)) is quiet
+
+
+def test_a_wrong_last_day_of_the_wait_is_an_error(tmp_path) -> None:
+    f = tmp_path / "c.json"
+    f.write_text(json.dumps(json.loads(sc.CONFIG.read_text()) | {"wait_quietly_until": "2-30"}))
+    with pytest.raises(ValueError, match="wait_quietly_until"):
+        sc.load_config(f)

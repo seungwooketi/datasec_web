@@ -8,6 +8,9 @@ and the website would then be built from half of the data. What counts as comple
 - `person_sheets_of_this_year`: the sheets of the people on the roster say this year, not the year they were copied from.
 - `everyone_has_a_share`: everybody on the roster has a share in at least one project.
 
+Filling the files takes the first weeks of a year, so that wait is expected. Up to `wait_quietly_until` (month-day) the
+monthly job only writes it in its log. After that day it opens a Dooray task, so that the wait cannot go on unseen.
+
 The checks and their exceptions are in `sot_complete.json`. The exceptions are slugs of the website: this repository is
 public, so no name and no project number goes in there. The messages do hold names. They go to the screen, the local log
 and the Dooray task, never into a pull request.
@@ -25,7 +28,7 @@ import openpyxl
 import sot_xlsx as xlsx
 
 CONFIG = pathlib.Path(__file__).with_name("sot_complete.json")
-KEYS = {"need_file_of_this_year": list, "continuing_projects_listed": bool, "person_sheets_of_this_year": bool,
+KEYS = {"wait_quietly_until": str, "need_file_of_this_year": list, "continuing_projects_listed": bool, "person_sheets_of_this_year": bool,
         "everyone_has_a_share": bool, "projects_that_stopped_early": list, "people_without_a_share": list}
 
 
@@ -34,9 +37,16 @@ def load_config(path: pathlib.Path = CONFIG) -> dict:
     cfg = json.loads(path.read_text(encoding="utf-8"))
     bad = sorted(set(cfg) ^ set(KEYS)) + sorted(k for k, t in KEYS.items() if k in cfg and not isinstance(cfg[k], t))
     bad += sorted(set(cfg.get("need_file_of_this_year") or ()) - set(xlsx.FILE_STEMS))
+    if not bad and not re.fullmatch(r"(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])", cfg["wait_quietly_until"]):
+        bad.append("wait_quietly_until")
     if bad:
         raise ValueError(f"{path.name}: {', '.join(bad)}")
     return cfg
+
+
+def wait_is_expected(cfg: dict, today: _dt.date) -> bool:
+    """Is it still the part of the year in which the files are being filled?"""
+    return today.strftime("%m-%d") <= cfg["wait_quietly_until"]
 
 
 def _file(folder: pathlib.Path, key: str, year: int) -> pathlib.Path | None:
