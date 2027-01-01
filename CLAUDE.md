@@ -65,7 +65,7 @@ python3 -m http.server 8770 --directory docs
 `data/` 를 쓰지 않는다. 파서는 `tools/sot_xlsx.py` 하나다.
 올해 파일이 없거나 덜 찼을 때도 같다(`tools/sot_complete.py`): 작년 목록에서 올해까지 이어지는 과제가 다 있고, 명단의 모두에게
 참여율이 있어야 한다. 예외는 `tools/sot_complete.json` 에 사이트 slug 로만 적는다(공개 리포라 이름, 과제번호는 쓰지 않는다).
- 이 리포의 `.venv` 로 돌리고(`tools/requirements.txt`),
+이 리포의 `.venv` 로 돌리고(`tools/requirements.txt`),
 고치면 `.venv/bin/python -m pytest tools` 를 돌린다. ⛔ 판독기와 시험에 실제 이름, 과제, 번호, 건수를 적지 않는다.
 
 매달 1일 10:00 LaunchAgent 가 `tools/sot_pr.py` 로 이 도구를 돌려 PR 을 열고 두레이 @swkum 업무로 알린다.
