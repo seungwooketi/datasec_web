@@ -1,4 +1,5 @@
 {
+  "wait_quietly_until": "02-28",
   "need_file_of_this_year": ["projects", "people"],
   "continuing_projects_listed": true,
   "person_sheets_of_this_year": true,

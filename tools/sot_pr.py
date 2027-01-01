@@ -13,6 +13,8 @@
    데이터가 같아도 그날 다시 구운 `docs/` 가 달라지면 PR 이 열린다(예약 빌드는 커밋하지 않는다, README §7).
 ⛔ **PR 본문은 공개다**(공개 리포). 이미 사이트에 있는 값의 변경(slug 단위)과 건수만 싣는다. 정본에만 있는
    새 과제명, 새 사람 이름, 실패 사유의 원문은 **두레이 업무에만** 적는다 — PR 이 곧 공개 결정이 아니다.
+⏸ 연초에 올해 정본이 덜 찬 동안은 로그에만 적는다. `sot_complete.json` 의 `wait_quietly_until` 이 지나도 덜 찼으면
+   두레이 업무를 연다.
 ⛔ **조용히 실패하지 않는다.** 정본을 못 읽거나 빌드가 막히면 두레이 업무를 연다. 본인 계정으로 연 PR 은
    GitHub 이 본인에게 알리지 않으므로, PR 을 열었을 때도 두레이로 알린다.
 ⚠️ 두레이 토큰은 키체인 항목 `kb-dooray` 에서 읽는다(`tools/dooray_http.py`). cron 에서는 키체인을 못
@@ -30,6 +32,7 @@ import subprocess
 import sys
 
 from dooray_http import API_BASE, request, resolve_token
+from pull_from_sot import WAITING
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PY = os.environ.get("SOT_PYTHON", str(ROOT / ".venv" / "bin" / "python"))
@@ -132,6 +135,12 @@ def main() -> int:
         pull = run([PY, "tools/pull_from_sot.py", "--write", "--report", str(report_path)],
                    cwd=WT, check=False)
         rep = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+        if pull.returncode == WAITING:
+            import sot_complete
+            if sot_complete.wait_is_expected(sot_complete.load_config(WT / "tools" / "sot_complete.json"), today):
+                print("정본이 다 차기를 기다린다 — PR 도 두레이 업무도 만들지 않는다")
+                return 0
+            raise Failure("정본이 아직 다 안 찼다", "\n".join(rep.get("waiting") or []))
         if pull.returncode != 0:
             raise Failure(f"정본을 못 읽었다(pull_from_sot 종료코드 {pull.returncode})",
                           "\n".join(rep.get("errors") or [pull.stderr[-2000:]]))
