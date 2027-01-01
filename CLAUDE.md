@@ -62,7 +62,10 @@ python3 -m http.server 8770 --directory docs
 
 새 과제, 새 사람은 **자동으로 싣지 않고 보고만 한다** - slug 와 영문 이름이 없기 때문이다.
 ⛔ 못 읽으면(파일, 시트, 머리글 없음, 수행 과제 0건, 대응표 밖 직위, 사이트 과제에 못 붙인 참여) **종료코드 1** 이고
-`data/` 를 쓰지 않는다. 파서는 `tools/sot_xlsx.py` 하나다. 이 리포의 `.venv` 로 돌리고(`tools/requirements.txt`),
+`data/` 를 쓰지 않는다. 파서는 `tools/sot_xlsx.py` 하나다.
+올해 파일이 없거나 덜 찼을 때도 같다(`tools/sot_complete.py`): 작년 목록에서 올해까지 이어지는 과제가 다 있고, 명단의 모두에게
+참여율이 있어야 한다. 예외는 `tools/sot_complete.json` 에 사이트 slug 로만 적는다(공개 리포라 이름, 과제번호는 쓰지 않는다).
+이 리포의 `.venv` 로 돌리고(`tools/requirements.txt`),
 고치면 `.venv/bin/python -m pytest tools` 를 돌린다. ⛔ 판독기와 시험에 실제 이름, 과제, 번호, 건수를 적지 않는다.
 
 매달 1일 10:00 LaunchAgent 가 `tools/sot_pr.py` 로 이 도구를 돌려 PR 을 열고 두레이 @swkum 업무로 알린다.
