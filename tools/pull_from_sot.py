@@ -17,6 +17,7 @@
    보고만 하고 사람이 채운다. 그래야 번역되지 않은 제목이 대외 페이지로 새지 않는다.
 ⛔ **못 읽었으면 실패다**(종료코드 1). 정본 서식이 바뀌어 0건을 읽고도 「바뀐 값 없음」으로
    끝난 적이 있다. 오류가 있으면 `--write` 도 하지 않는다.
+⛔ **올해 파일이 없거나 덜 찼으면 실패다.** 무엇이 빠졌는지 적고 멈춘다(`sot_complete.py`).
 ⚠️ 이 스크립트는 openpyxl 이 필요하고 정본 폴더에 닿아야 한다. **사이트 빌드에는 필요 없다.**
 """
 from __future__ import annotations
@@ -69,6 +70,16 @@ def load_reader():
     return sot_xlsx
 
 
+def incomplete() -> list[str]:
+    """올해 정본 파일이 없거나 덜 찼으면 무엇이 빠졌는지. 기준은 `tools/sot_complete.json` 에 있다."""
+    import sot_complete
+    titles = json.loads((ROOT / "data" / "projects.json").read_text(encoding="utf-8"))
+    members = json.loads((ROOT / "data" / "members.json").read_text(encoding="utf-8"))
+    return sot_complete.missing(SOT_DIR, sot_complete.load_config(), norm=norm,
+                                project_slug={norm(p["title"]["ko"]): p["slug"] for p in titles},
+                                member_slug={m["name"]["ko"]: m["slug"] for m in members})
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", action="store_true", help="실제로 data/*.json 을 고친다")
@@ -80,6 +91,7 @@ def main() -> int:
     read = xlsx.read_all(SOT_DIR)
     errors = [f"{r.name}: {e}" for r in read.values() for e in r.errors]
     warnings = [w for r in read.values() for w in r.warnings]
+    errors += [f"정본이 아직 다 안 찼다: {e}" for e in incomplete()]
 
     # ── ① 과제 ─────────────────────────────────────────────────────────
     running = [p for p in read["projects"].projects if p.standing == "수행"]
