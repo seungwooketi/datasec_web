@@ -590,6 +590,20 @@ a.tag:hover { border-color: var(--color-accent-700); }
 .side-proj a { color: var(--color-text); }
 .side-proj a:hover { color: var(--color-accent-700); }
 
+/* ── 소프트웨어 소개 */
+.swhead { display: flex; gap: 24px; align-items: center; margin-top: 18px; }
+.swlogo { width: 88px; height: 88px; flex: none; }
+.swname, body[data-lang="ko"] .swname { margin: 0; text-transform: none; }
+.swhead .psub { margin-top: 6px; max-width: none; }
+.swsum { border-bottom: 1px solid var(--color-divider); margin-bottom: 40px; }
+.swcontact { margin-top: 36px; }
+@media (max-width: 620px) {
+  .swhead { gap: 16px; align-items: flex-start; }
+  .swlogo { width: 60px; height: 60px; }
+  .swsum .pcells { grid-template-columns: 1fr; }
+  .swsum .pcell:nth-child(2) { border-top: 1px solid var(--color-divider); }
+}
+
 /* ── 구성원 */
 .dir { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; margin-top: 36px; align-items: start; }
 .dir .portrait { width: 220px; aspect-ratio: auto; margin: 0; }

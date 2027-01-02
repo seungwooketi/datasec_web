@@ -107,6 +107,8 @@ T = {
         "researchers_h": "연구진", "staff_h": "연구원, 행정", "grade_filter": "직급",
         "grade_chief": "수석연구원", "grade_principal": "책임연구원", "grade_senior": "선임연구원",
         "own": "책임", "join": "참여", "lead_n": "책임 과제 {n}",
+        # ── 소프트웨어 소개
+        "sw_status": "개발 상태", "sw_by": "개발", "sw_license": "라이선스", "sw_facts": "소프트웨어 요약",
         # ── 협력
         "ways_h": "협력 방안", "contact_h": "문의하기", "visit_h": "찾아오시는 길",
         "copy_mail": "주소 복사", "copied": "주소를 복사했습니다", "copy_failed": "복사하지 못했습니다. 위 주소를 옮겨 적어 주십시오.",
@@ -170,6 +172,7 @@ T = {
         "researchers_h": "Faculty", "staff_h": "Research associates and administration", "grade_filter": "Grade",
         "grade_chief": "Chief", "grade_principal": "Principal", "grade_senior": "Senior",
         "own": "PI", "join": "Member", "lead_n": "PI on {n} projects", "lead_n_one": "PI on {n} project",
+        "sw_status": "Status", "sw_by": "Developed at", "sw_license": "License", "sw_facts": "Software summary",
         "ways_h": "Ways to collaborate", "contact_h": "Contact", "visit_h": "Visit",
         "copy_mail": "Copy address", "copied": "Address copied", "copy_failed": "Could not copy. Please copy the address above.",
         "hire_label": "Hiring", "hire_aria": "Hiring notice", "hire_see": "See the posting",
@@ -1145,6 +1148,80 @@ def load_summaries() -> dict[str, dict[str, dict]]:
     return out
 
 
+SOFTWARE_KEYS = ("title", "tagline", "summary", "status", "kind", "license")
+
+
+def load_software() -> dict[str, dict[str, dict]]:
+    """`content/software/<slug>.<lang>.md` 와 로고 `assets/software/<slug>.svg`.
+
+    ⛔ 한 언어나 머리말 값이 빠지면 경고가 아니라 **막는다** - 이 쪽의 주소는 배포된 앱 안에 적혀
+    있어서, 쪽이 조용히 사라지면 이미 설치된 앱의 링크가 404 가 된다."""
+    out: dict[str, dict[str, dict]] = {}
+    for f in sorted((ROOT / "content" / "software").glob("*.md")):
+        slug, _, lg = f.name[:-3].rpartition(".")
+        if not slug or lg not in LANGS:
+            block(f"소프트웨어 소개 파일 이름이 `<slug>.<lang>.md` 가 아니다: {f.name}")
+            continue
+        meta, body = front_matter(f.read_text(encoding="utf-8"))
+        for k in SOFTWARE_KEYS:
+            if not meta.get(k):
+                block(f"content/software/{f.name}: 머리말 {k} 가 없다")
+        out.setdefault(slug, {})[lg] = {"meta": meta, "body": body}
+    for slug in list(out):
+        if set(out[slug]) != set(LANGS):
+            block(f"content/software/{slug}: 두 언어가 모두 있어야 한다")
+            del out[slug]
+        elif not (ROOT / "assets" / "software" / f"{slug}.svg").exists():
+            block(f"소프트웨어 로고가 없다: assets/software/{slug}.svg")
+    return out
+
+
+def page_software(lg, site, slug, doc):
+    """소프트웨어 소개 한 쪽. 주소는 `/<lang>/<slug>/`, 짧은 주소 `/<slug>/` 는 기본 언어로 보낸다."""
+    t = T[lg]
+    m = doc["meta"]
+
+    def cell(k: str, v: str, sub: str = "") -> str:
+        s = f'<span class="pcell-s">{e(sub)}</span>' if sub else ""
+        return f'<div class="pcell"><span class="dt">{e(k)}</span><b class="ht pcell-v">{e(v)}</b>{s}</div>'
+    cells = (cell(t["sw_status"], m["status"], m["kind"])
+             + cell(t["sw_by"], site["center"][lg], site["org_name"][lg])
+             + cell(t["sw_license"], m["license"]))
+    secs = "".join(
+        f'<section class="psec"><div class="psec-h"><span class="ht psec-n tnum">{n:02d}</span>'
+        f'<h2 class="ht">{e(title)}</h2></div>'
+        f'{feature_grid(text) or f"""<div class="prose">{markdown(text)}</div>"""}</section>'
+        for n, (title, text) in enumerate(md_sections(doc["body"], lg), 1))
+    body = f"""
+<div class="page narrow">
+<div class="swhead">
+<img class="swlogo" src="{stamp(f'/assets/software/{slug}.svg')}" width="88" height="88" alt="">
+<div><h1 class="ht h-proj swname">{e(m['title'])}</h1>
+<p class="psub">{e(m['tagline'])}</p></div>
+</div>
+<section class="psum swsum" aria-label="{e(t['sw_facts'])}"><div class="pcells">{cells}</div></section>
+{secs}
+<div class="cbtns swcontact"><a class="btn btn-secondary" href="/{lg}/collaborate/#contact">{e(t['contact'])}</a></div>
+</div>
+"""
+    return shell(lg, "", f"{slug}/", m["title"], m["summary"], body, site,
+                 crumbs=[(t["crumb_home"], f"/{lg}/"), (m["title"], None)])
+
+
+def short_page(site: dict, slug: str, title: str) -> str:
+    """짧은 주소 `/<slug>/` - 앱과 문서에 적는 주소다. 루트 쪽과 같은 모양(meta refresh 와 canonical 만)."""
+    base = site["site_url"].rstrip("/")
+    return f"""<!doctype html>
+<html lang="{DEFAULT_LANG}">
+<head><meta charset="utf-8">
+<title>{e(title)}</title>
+<link rel="canonical" href="{base}/{DEFAULT_LANG}/{slug}/">
+<meta http-equiv="refresh" content="0; url=/{DEFAULT_LANG}/{slug}/">
+</head>
+<body><p><a href="/{DEFAULT_LANG}/{slug}/">한국어</a> / <a href="/en/{slug}/">English</a></p></body></html>
+"""
+
+
 def project_link(lg, p, detailed: set, inner: str, cls: str = "") -> str:
     """소개가 있는 과제만 링크한다. ⚠️ 없으면 **빈 상세 쪽으로 보내지 않는다.**"""
     c = f' class="{cls}"' if cls else ""
@@ -2040,6 +2117,7 @@ def main() -> int:
     check_fixed_numbers(site)          # 바꾸기 전 원본에
     site = fill_placeholders(site, stats)
 
+    software = load_software()
     summaries = load_summaries()
     # ⭐ 소개가 **두 언어 다** 있는 과제만 상세 쪽을 갖는다. 나머지는 링크도 걸지 않는다 —
     #    빈 쪽으로 보내지 않고, sitemap 에도 넣지 않는다.
@@ -2099,6 +2177,11 @@ def main() -> int:
         for n in news[lg]:
             write(f"{lg}/news/{n['slug']}/index.html", page_news_post(lg, site, n, members))
 
+        for slug, docs in software.items():
+            write(f"{lg}/{slug}/index.html", page_software(lg, site, slug, docs[lg]))
+    for slug, docs in software.items():
+        write(f"{slug}/index.html", short_page(site, slug, docs[DEFAULT_LANG]["meta"]["title"]))
+
     shutil.copytree(ROOT / "assets", OUT / "assets")
     # ⛔ 검색엔진 소유확인 파일은 **여기** 둔다. `docs/` 루트에 직접 두면 다음 빌드의
     #    `shutil.rmtree(OUT)` 가 조용히 지우고, 소유확인이 에러 없이 끊긴다.
@@ -2136,6 +2219,7 @@ def main() -> int:
                  ("", "research/", "insights/", "news/", "people/", "collaborate/")]
         paths += [f"/{lg}/research/{p['slug']}/" for p in projects if p["slug"] in detailed]
         paths += [f"/{lg}/news/{n['slug']}/" for n in news[lg]]
+        paths += [f"/{lg}/{slug}/" for slug in software]
         for u in paths:
             same = prev_sig.get(u) == page_sig(WRITTEN[u.lstrip("/") + "index.html"])
             urls.append((u, prev_mod[u] if same and prev_mod.get(u) else built_on))
@@ -2172,6 +2256,8 @@ def main() -> int:
     pages = {f.relative_to(OUT).as_posix(): f.read_text(encoding="utf-8") for f in OUT.rglob("*.html")}
     redirect_files = {f"{lg}/{src}index.html": (lg, dst, frag)
                       for lg in LANGS for src, (dst, frag) in REDIRECTS.items()}
+    # 소프트웨어 소개의 짧은 주소도 이동 쪽이다 - canonical 은 기본 언어 쪽을 가리킨다.
+    redirect_files |= {f"{slug}/index.html": (DEFAULT_LANG, f"{slug}/", "") for slug in software}
 
     # ⛔ **메일 주소가 평문으로 새어 나갔는지 산출물에서 확인한다.** `mail()` 을 한 군데라도
     #    안 거치면 그 쪽만 조용히 수집 대상이 된다 — 실제로 홈의 「이메일」 줄을 놓쳤었다.

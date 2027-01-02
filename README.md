@@ -107,6 +107,7 @@ python3 build.py --strict     # 하나라도 걸리면 종료코드 1
 | 소개문, 협력 안내, 연락처, 인사이트 고지문 | `content/site.json` |
 | 찾아오시는 길 지도 | `content/site.json` 의 `visit.kakao_map` - 카카오맵 장소 쪽의 "약도만들기"로 만든 퍼가기 코드의 `timestamp`, `key` 두 값. 네이버 지도는 키 없이 퍼갈 수 없고(지도 쪽이 iframe 을 막는다) 캡처를 실어도 된다는 규칙이 없어 카카오맵을 쓴다 |
 | 소식 한 편 쓰기 | `content/news/<slug>.ko.md` + `.en.md` (`source` 가 센터장 블로그인 글은 인사이트 쪽으로) |
+| 소프트웨어 소개 | `content/software/<slug>.ko.md` + `.en.md`, 로고 `assets/software/<slug>.svg` - 주소는 `/<언어>/<slug>/`, 짧은 주소 `/<slug>/` 는 국문으로 보낸다 |
 | 과제 소개 | `content/projects/<slug>.ko.md` + `.en.md` - 없으면 상세 쪽이 안 생긴다. 약칭(`short:`)과 추진 체계(`consortium_*:`)는 머리말에 |
 | 홈의 연구 주제 4개 | `content/topics.json` - 이름, 한 줄, 설명, 과제 배정, 대표 과제. 정본에 없는 **편집 판단**이다 |
 | 과제, 구성원 값 | ⛔ 손으로 고치지 않는다 → `tools/pull_from_sot.py` |
